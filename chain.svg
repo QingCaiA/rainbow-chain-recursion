@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 465 74" width="930" height="148" role="img">
+<title>chain diagram</title>
+<rect x="0" y="1" width="465" height="72" rx="6" fill="#EFF4F7"/>
+<line x1="32" x2="57" y1="43" y2="14" stroke="#4C647A" stroke-width="1.5"/>
+<line x1="57" x2="82" y1="14" y2="43" stroke="#4C647A" stroke-width="1.5"/>
+<line x1="32" x2="82" y1="43" y2="43" stroke="#006A64" stroke-width="2"/>
+<circle cx="57" cy="14" r="2.8" fill="#4C647A"/>
+<line x1="82" x2="107" y1="43" y2="14" stroke="#4C647A" stroke-width="1.5"/>
+<line x1="107" x2="132" y1="14" y2="43" stroke="#4C647A" stroke-width="1.5"/>
+<line x1="82" x2="132" y1="43" y2="43" stroke="#006A64" stroke-width="2"/>
+<circle cx="107" cy="14" r="2.8" fill="#4C647A"/>
+<line x1="132" x2="157" y1="43" y2="14" stroke="#4C647A" stroke-width="1.5"/>
+<line x1="157" x2="182" y1="14" y2="43" stroke="#4C647A" stroke-width="1.5"/>
+<line x1="132" x2="182" y1="43" y2="43" stroke="#006A64" stroke-width="2"/>
+<circle cx="157" cy="14" r="2.8" fill="#4C647A"/>
+<line x1="182" x2="207" y1="43" y2="14" stroke="#4C647A" stroke-width="1.5"/>
+<line x1="207" x2="232" y1="14" y2="43" stroke="#4C647A" stroke-width="1.5"/>
+<line x1="182" x2="232" y1="43" y2="43" stroke="#006A64" stroke-width="2"/>
+<circle cx="207" cy="14" r="2.8" fill="#4C647A"/>
+<line x1="232" x2="257" y1="43" y2="14" stroke="#4C647A" stroke-width="1.5"/>
+<line x1="257" x2="282" y1="14" y2="43" stroke="#4C647A" stroke-width="1.5"/>
+<line x1="232" x2="282" y1="43" y2="43" stroke="#006A64" stroke-width="2"/>
+<circle cx="257" cy="14" r="2.8" fill="#4C647A"/>
+<line x1="282" x2="307" y1="43" y2="14" stroke="#4C647A" stroke-width="1.5"/>
+<line x1="307" x2="332" y1="14" y2="43" stroke="#4C647A" stroke-width="1.5"/>
+<line x1="282" x2="332" y1="43" y2="43" stroke="#006A64" stroke-width="2"/>
+<circle cx="307" cy="14" r="2.8" fill="#4C647A"/>
+<line x1="332" x2="357" y1="43" y2="14" stroke="#4C647A" stroke-width="1.5"/>
+<line x1="357" x2="382" y1="14" y2="43" stroke="#4C647A" stroke-width="1.5"/>
+<line x1="332" x2="382" y1="43" y2="43" stroke="#006A64" stroke-width="2"/>
+<circle cx="357" cy="14" r="2.8" fill="#4C647A"/>
+<line x1="382" x2="407" y1="43" y2="14" stroke="#4C647A" stroke-width="1.5"/>
+<line x1="407" x2="432" y1="14" y2="43" stroke="#4C647A" stroke-width="1.5"/>
+<line x1="382" x2="432" y1="43" y2="43" stroke="#006A64" stroke-width="2"/>
+<circle cx="407" cy="14" r="2.8" fill="#4C647A"/>
+<circle cx="32" cy="43" r="2.8" fill="#162B42"/>
+<text x="32" y="61" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.7" text-anchor="middle" fill="#162B42" font-weight="400">0</text>
+<circle cx="82" cy="43" r="4.3" fill="#B5492D"/>
+<text x="82" y="61" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.7" text-anchor="middle" fill="#162B42" font-weight="400">2</text>
+<circle cx="132" cy="43" r="4.3" fill="#B5492D"/>
+<text x="132" y="61" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.7" text-anchor="middle" fill="#162B42" font-weight="400">4</text>
+<circle cx="182" cy="43" r="4.3" fill="#B5492D"/>
+<text x="182" y="61" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.7" text-anchor="middle" fill="#162B42" font-weight="400">6</text>
+<circle cx="232" cy="43" r="4.3" fill="#B5492D"/>
+<text x="232" y="61" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.7" text-anchor="middle" fill="#162B42" font-weight="400">8</text>
+<circle cx="282" cy="43" r="4.3" fill="#B5492D"/>
+<text x="282" y="61" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.7" text-anchor="middle" fill="#162B42" font-weight="400">10</text>
+<circle cx="332" cy="43" r="4.3" fill="#B5492D"/>
+<text x="332" y="61" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.7" text-anchor="middle" fill="#162B42" font-weight="400">12</text>
+<circle cx="382" cy="43" r="4.3" fill="#B5492D"/>
+<text x="382" y="61" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.7" text-anchor="middle" fill="#162B42" font-weight="400">14</text>
+<circle cx="432" cy="43" r="2.8" fill="#162B42"/>
+<text x="432" y="61" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.7" text-anchor="middle" fill="#162B42" font-weight="400">16</text>
+</svg>

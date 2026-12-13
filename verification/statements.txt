@@ -1,0 +1,144 @@
+Lean 4.19.0    /    Selected output of Audit.lean
+
+def Rainbow.pairs.{u_1, u_2} : {V : Type u_1} →
+  {C : Type u_2} →
+    [inst : DecidableEq V] → [inst : DecidableEq C] → (V → V → C) → Finset V → Finset C → Finset (V × V) :=
+fun {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] (c : V → V → C) (S : Finset V) (B : Finset C) =>
+  {p ∈ S ×ˢ S | p.1 ≠ p.2 ∧ c p.1 p.2 ∈ B}
+def Rainbow.mass.{u_1, u_2} : {V : Type u_1} →
+  {C : Type u_2} → [inst : DecidableEq V] → [inst : DecidableEq C] → (V → V → C) → Finset V → Finset C → ℕ :=
+fun {V : Type u_1} {C : Type u_2} [DecidableEq V] [DecidableEq C] (c : V → V → C) (S : Finset V) (B : Finset C) =>
+  (Rainbow.pairs c S B).card
+
+def Rainbow.Matches : {k n : ℕ} → (Fin k → ℕ) → (Fin n → Fin n → Fin k) → Prop :=
+fun {k n : ℕ} (w : Fin k → ℕ) (c : Fin n → Fin n → Fin k) =>
+  (∀ (x y : Fin n), c x y = c y x) ∧ ∀ (i : Fin k), Rainbow.mass c Finset.univ {i} = 2 * w i
+def Rainbow.Graph.Copy.{u_1, u_2, u_3} : {W : Type u_1} →
+  {V : Type u_2} → {C : Type u_3} → (V → V → C) → Finset W → (W → W → Prop) → Prop :=
+fun {W : Type u_1} {V : Type u_2} {C : Type u_3} (c : V → V → C) (X : Finset W) (G : W → W → Prop) =>
+  ∃ (f : W → V),
+    Set.InjOn f ↑X ∧
+      ∀ x ∈ X, ∀ y ∈ X, G x y → ∀ u ∈ X, ∀ v ∈ X, G u v → c (f x) (f y) = c (f u) (f v) → x = u ∧ y = v ∨ x = v ∧ y = u
+def Rainbow.Graph.Universal.{u_1} : {W : Type u_1} → Finset W → (W → W → Prop) → ℕ → ℕ → Prop :=
+fun {W : Type u_1} (X : Finset W) (G : W → W → Prop) (k N : ℕ) =>
+  ∀ n ≥ N,
+    ∀ (w : Fin k → ℕ),
+      ∑ i : Fin k, w i = n.choose 2 →
+        ∃ (c : Fin n → Fin n → Fin k),
+          (∀ (x y : Fin n), c x y = c y x) ∧
+            (∀ (i : Fin k), Rainbow.mass c Finset.univ {i} = 2 * w i) ∧ ¬Rainbow.Graph.Copy c X G
+def Rainbow.ChainRate.loose : ℕ → ℕ → ℕ → Prop :=
+fun (m x y : ℕ) => x ≠ y ∧ ∃ i < m, 2 * i ≤ x ∧ x ≤ 2 * i + 2 ∧ 2 * i ≤ y ∧ y ≤ 2 * i + 2
+def Rainbow.Nested.ExactStart : ℕ → ℕ → ℕ → Prop :=
+fun (m k N : ℕ) =>
+  IsLeast {n : ℕ | Rainbow.Graph.Universal (Finset.range (2 * m + 1)) (Rainbow.ChainRate.loose m) k n} N
+
+def Rainbow.Cascade.power : ℕ → ℝ :=
+fun (r : ℕ) => 1 + 1 / (2 * ↑r + 1)
+
+def Rainbow.Ascend.factor : ℕ :=
+800000000000000000000
+def Rainbow.Ascend.loss7 : ℕ :=
+(2 * Rainbow.Ascend.factor) ^ 8
+def Rainbow.Ascend.loss8 : ℕ :=
+(2 * Rainbow.Ascend.factor) ^ 10
+
+Rainbow.Cascade.targets {m : ℕ} (hm : 0 < m) :
+  (Finset.range (2 * m + 1)).card = 2 * m + 1 ∧
+    (∀ i ∈ Finset.range 3, ∀ j ∈ Finset.range 3, i ≠ j → Rainbow.ChainRate.loose m i j) ∧
+      Rainbow.Cascade.AtMost m 2 ∧ ¬Rainbow.Cascade.AtMost m 1
+'Rainbow.Cascade.targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Cascade.universal {k n r : ℕ} (hr : 2 ≤ r) (hk : 1 ≤ k)
+  (hn : (16 * ↑r + 10) * ↑k ^ Rainbow.Cascade.power r ≤ ↑n) (e : Fin k → ℕ) (he : ∑ i : Fin k, e i = n.choose 2) :
+  ∃ (c : Fin n → Fin n → Fin k),
+    Rainbow.Matches e c ∧ ∀ m ≥ 2 * r, ¬Rainbow.Graph.Copy c (Finset.range (2 * m + 1)) (Rainbow.ChainRate.loose m)
+'Rainbow.Cascade.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Cascade.upper {k r m : ℕ} (hr : 2 ≤ r) (hm : 2 * r ≤ m) (hk : 1 ≤ k) :
+  ∃ (N : ℕ),
+    IsLeast {a : ℕ | Rainbow.Graph.Universal (Finset.range (2 * m + 1)) (Rainbow.ChainRate.loose m) k a} N ∧
+      ↑N ≤ (16 * ↑r + 11) * ↑k ^ (1 + 1 / (2 * ↑r + 1))
+'Rainbow.Cascade.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Cascade.vanishing : Filter.Tendsto (fun (r : ℕ) => 1 / (2 * ↑r + 1)) Filter.atTop (nhds 0)
+'Rainbow.Cascade.vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Cascade.eight {k m : ℕ} (hk : 1 ≤ k) (hm : 8 ≤ m) :
+  ∃ (N : ℕ),
+    IsLeast {a : ℕ | Rainbow.Graph.Universal (Finset.range (2 * m + 1)) (Rainbow.ChainRate.loose m) k a} N ∧
+      ↑N ≤ 75 * ↑k ^ (10 / 9)
+'Rainbow.Cascade.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Cascade.ten {k m : ℕ} (hk : 1 ≤ k) (hm : 10 ≤ m) :
+  ∃ (N : ℕ),
+    IsLeast {a : ℕ | Rainbow.Graph.Universal (Finset.range (2 * m + 1)) (Rainbow.ChainRate.loose m) k a} N ∧
+      ↑N ≤ 91 * ↑k ^ (12 / 11)
+'Rainbow.Cascade.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Ascend.force7 {r k : ℕ} (pr : 1 ≤ r) (kr : Rainbow.Ascend.factor * r ^ 7 ≤ k) (nk : 2 * k ≤ r ^ 8) :
+  ∃ (e : Fin k → ℕ),
+    ∑ i : Fin k, e i = (r ^ 8).choose 2 ∧
+      (∃ (c : Fin (r ^ 8) → Fin (r ^ 8) → Fin k), Rainbow.Matches e c) ∧
+        ∀ (c : Fin (r ^ 8) → Fin (r ^ 8) → Fin k),
+          Rainbow.Matches e c → Rainbow.Graph.Copy c (Finset.range (2 * 7 + 1)) (Rainbow.ChainRate.loose 7)
+'Rainbow.Ascend.force7' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Ascend.force8 {r k : ℕ} (pr : 1 ≤ r) (kr : Rainbow.Ascend.factor * r ^ 9 ≤ k) (nk : 2 * k ≤ r ^ 10) :
+  ∃ (e : Fin k → ℕ),
+    ∑ i : Fin k, e i = (r ^ 10).choose 2 ∧
+      (∃ (c : Fin (r ^ 10) → Fin (r ^ 10) → Fin k), Rainbow.Matches e c) ∧
+        ∀ (c : Fin (r ^ 10) → Fin (r ^ 10) → Fin k),
+          Rainbow.Matches e c → Rainbow.Graph.Copy c (Finset.range (2 * 8 + 1)) (Rainbow.ChainRate.loose 8)
+'Rainbow.Ascend.force8' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Ascend.vector7 :
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    ∃ (n : ℕ),
+      Rainbow.Long.eighth k / ↑Rainbow.Ascend.loss7 ≤ ↑n ∧
+        ∃ (e : Fin k → ℕ),
+          ∑ i : Fin k, e i = n.choose 2 ∧
+            (∃ (c : Fin n → Fin n → Fin k), Rainbow.Matches e c) ∧
+              ∀ (c : Fin n → Fin n → Fin k),
+                Rainbow.Matches e c → Rainbow.Graph.Copy c (Finset.range (2 * 7 + 1)) (Rainbow.ChainRate.loose 7)
+'Rainbow.Ascend.vector7' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Ascend.vector8 :
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    ∃ (n : ℕ),
+      Rainbow.Ascend.tenth k / ↑Rainbow.Ascend.loss8 ≤ ↑n ∧
+        ∃ (e : Fin k → ℕ),
+          ∑ i : Fin k, e i = n.choose 2 ∧
+            (∃ (c : Fin n → Fin n → Fin k), Rainbow.Matches e c) ∧
+              ∀ (c : Fin n → Fin n → Fin k),
+                Rainbow.Matches e c → Rainbow.Graph.Copy c (Finset.range (2 * 8 + 1)) (Rainbow.ChainRate.loose 8)
+'Rainbow.Ascend.vector8' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Ascend.seven_order :
+  ∃ (L : ℕ),
+    0 < L ∧
+      ∀ᶠ (k : ℕ) in Filter.atTop,
+        ∃ (N : ℕ),
+          IsLeast {n : ℕ | Rainbow.Graph.Universal (Finset.range (2 * 7 + 1)) (Rainbow.ChainRate.loose 7) k n} N ∧
+            ↑k ^ (8 / 7) / ↑L < ↑N ∧ ↑N ≤ 59 * ↑k ^ (8 / 7)
+'Rainbow.Ascend.seven_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Ascend.eight_order :
+  ∃ (L : ℕ),
+    0 < L ∧
+      ∀ᶠ (k : ℕ) in Filter.atTop,
+        ∃ (N : ℕ),
+          IsLeast {n : ℕ | Rainbow.Graph.Universal (Finset.range (2 * 8 + 1)) (Rainbow.ChainRate.loose 8) k n} N ∧
+            ↑k ^ (10 / 9) / ↑L < ↑N ∧ ↑N ≤ 75 * ↑k ^ (10 / 9)
+'Rainbow.Ascend.eight_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rainbow.Ascend.drops (M : ℝ) (hm : 0 ≤ M) :
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    ∃ (A : ℕ) (B : ℕ),
+      Rainbow.Nested.ExactStart 7 k A ∧
+        Rainbow.Nested.ExactStart 8 k B ∧
+          M * ↑k < ↑B ∧
+            M * ↑B < ↑A ∧
+              (∀ m ≥ 8, ∃ (N : ℕ), Rainbow.Nested.ExactStart m k N ∧ M * ↑N < ↑A) ∧
+                ∀ m ≥ 10, ∃ (N : ℕ), Rainbow.Nested.ExactStart m k N ∧ M * ↑N < ↑B
+'Rainbow.Ascend.drops' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,97 @@
+let target := fun m i j => i ≠ j ∧ ∃ a < m, 2 * a ≤ i ∧ i ≤ 2 * a + 2 ∧ 2 * a ≤ j ∧ j ≤ 2 * a + 2;
+let rainbow := fun {k n} m c =>
+  ∃ f,
+    Set.InjOn f ↑(range (2 * m + 1)) ∧
+      ∀ x ∈ range (2 * m + 1),
+        ∀ y ∈ range (2 * m + 1),
+          target m x y →
+            ∀ u ∈ range (2 * m + 1),
+              ∀ v ∈ range (2 * m + 1), target m u v → c (f x) (f y) = c (f u) (f v) → x = u ∧ y = v ∨ x = v ∧ y = u;
+let least := fun m k N =>
+  IsLeast
+    {b |
+      ∀ n ≥ b,
+        ∀ (w : Fin k → ℕ),
+          ∑ i, w i = n.choose 2 →
+            ∃ c,
+              (∀ (x y : Fin n), c x y = c y x) ∧
+                (∀ (i : Fin k), #({p ∈ univ ×ˢ univ | p.1 ≠ p.2 ∧ c p.1 p.2 ∈ {i}}) = 2 * w i) ∧ ¬rainbow m c}
+    N;
+Rainbow.Ascend.seven_order : ∃ L,
+  0 < L ∧
+    ∀ᶠ (k : ℕ) in atTop,
+      ∃ N,
+        IsLeast {n | Rainbow.Graph.Universal (range (2 * 7 + 1)) (Rainbow.ChainRate.loose 7) k n} N ∧
+          ↑k ^ (8 / 7) / ↑L < ↑N ∧ ↑N ≤ 59 * ↑k ^ (8 / 7)
+let target := fun m i j => i ≠ j ∧ ∃ a < m, 2 * a ≤ i ∧ i ≤ 2 * a + 2 ∧ 2 * a ≤ j ∧ j ≤ 2 * a + 2;
+let rainbow := fun {k n} m c =>
+  ∃ f,
+    Set.InjOn f ↑(range (2 * m + 1)) ∧
+      ∀ x ∈ range (2 * m + 1),
+        ∀ y ∈ range (2 * m + 1),
+          target m x y →
+            ∀ u ∈ range (2 * m + 1),
+              ∀ v ∈ range (2 * m + 1), target m u v → c (f x) (f y) = c (f u) (f v) → x = u ∧ y = v ∨ x = v ∧ y = u;
+let least := fun m k N =>
+  IsLeast
+    {b |
+      ∀ n ≥ b,
+        ∀ (w : Fin k → ℕ),
+          ∑ i, w i = n.choose 2 →
+            ∃ c,
+              (∀ (x y : Fin n), c x y = c y x) ∧
+                (∀ (i : Fin k), #({p ∈ univ ×ˢ univ | p.1 ≠ p.2 ∧ c p.1 p.2 ∈ {i}}) = 2 * w i) ∧ ¬rainbow m c}
+    N;
+Rainbow.Ascend.eight_order : ∃ L,
+  0 < L ∧
+    ∀ᶠ (k : ℕ) in atTop,
+      ∃ N,
+        IsLeast {n | Rainbow.Graph.Universal (range (2 * 8 + 1)) (Rainbow.ChainRate.loose 8) k n} N ∧
+          ↑k ^ (10 / 9) / ↑L < ↑N ∧ ↑N ≤ 75 * ↑k ^ (10 / 9)
+let target := fun m i j => i ≠ j ∧ ∃ a < m, 2 * a ≤ i ∧ i ≤ 2 * a + 2 ∧ 2 * a ≤ j ∧ j ≤ 2 * a + 2;
+let realizes := fun {k n} w c =>
+  (∀ (x y : Fin n), c x y = c y x) ∧ ∀ (i : Fin k), #({p ∈ univ ×ˢ univ | p.1 ≠ p.2 ∧ c p.1 p.2 ∈ {i}}) = 2 * w i;
+let rainbow := fun {k n} m c =>
+  ∃ f,
+    Set.InjOn f ↑(range (2 * m + 1)) ∧
+      ∀ x ∈ range (2 * m + 1),
+        ∀ y ∈ range (2 * m + 1),
+          target m x y →
+            ∀ u ∈ range (2 * m + 1),
+              ∀ v ∈ range (2 * m + 1), target m u v → c (f x) (f y) = c (f u) (f v) → x = u ∧ y = v ∨ x = v ∧ y = u;
+fun {k n r} =>
+Rainbow.Cascade.universal : ∀ {k n r : ℕ},
+  2 ≤ r →
+    1 ≤ k →
+      (16 * ↑r + 10) * ↑k ^ Rainbow.Cascade.power r ≤ ↑n →
+        ∀ (e : Fin k → ℕ),
+          ∑ i, e i = n.choose 2 →
+            ∃ c,
+              Rainbow.Matches e c ∧ ∀ m ≥ 2 * r, ¬Rainbow.Graph.Copy c (range (2 * m + 1)) (Rainbow.ChainRate.loose m)
+let target := fun m i j => i ≠ j ∧ ∃ a < m, 2 * a ≤ i ∧ i ≤ 2 * a + 2 ∧ 2 * a ≤ j ∧ j ≤ 2 * a + 2;
+let rainbow := fun {k n} m c =>
+  ∃ f,
+    Set.InjOn f ↑(range (2 * m + 1)) ∧
+      ∀ x ∈ range (2 * m + 1),
+        ∀ y ∈ range (2 * m + 1),
+          target m x y →
+            ∀ u ∈ range (2 * m + 1),
+              ∀ v ∈ range (2 * m + 1), target m u v → c (f x) (f y) = c (f u) (f v) → x = u ∧ y = v ∨ x = v ∧ y = u;
+let least := fun m k N =>
+  IsLeast
+    {b |
+      ∀ n ≥ b,
+        ∀ (w : Fin k → ℕ),
+          ∑ i, w i = n.choose 2 →
+            ∃ c,
+              (∀ (x y : Fin n), c x y = c y x) ∧
+                (∀ (i : Fin k), #({p ∈ univ ×ˢ univ | p.1 ≠ p.2 ∧ c p.1 p.2 ∈ {i}}) = 2 * w i) ∧ ¬rainbow m c}
+    N;
+fun {k r m} =>
+Rainbow.Cascade.upper : ∀ {k r m : ℕ},
+  2 ≤ r →
+    2 * r ≤ m →
+      1 ≤ k →
+        ∃ N,
+          IsLeast {a | Rainbow.Graph.Universal (range (2 * m + 1)) (Rainbow.ChainRate.loose m) k a} N ∧
+            ↑N ≤ (16 * ↑r + 11) * ↑k ^ (1 + 1 / (2 * ↑r + 1))

@@ -1,0 +1,9 @@
+Exact ledger checks 252, including repeated widths 162
+Explicit inspection of every edge for 64 small orders
+Geometry r=2, n=9, candidate junctions=4, explicit T3, search excludes T4
+Geometry r=3, n=13, candidate junctions=6, explicit T5, search excludes T6
+Geometry r=4, n=17, candidate junctions=8, explicit T7, search excludes T8
+Geometry r=5, n=21, candidate junctions=10, explicit T9, search excludes T10
+Witness p=7, exact total and caps verified, k has 170 digits
+Witness p=9, exact total and caps verified, k has 212 digits
+PASS finite examples only. The formal proof reads no experimental output.

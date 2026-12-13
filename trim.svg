@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 465 137" width="930" height="274" role="img">
+<title>trim diagram</title>
+<rect x="0" y="1" width="465" height="135" rx="6" fill="#EFF4F7"/>
+<text x="12" y="28" font-family="DejaVu Sans,Arial,sans-serif" font-size="9" text-anchor="start" fill="#162B42" font-weight="700">All junctions</text>
+<text x="12" y="40" font-family="DejaVu Sans,Arial,sans-serif" font-size="8" text-anchor="start" fill="#4C647A" font-weight="400">width w₈</text>
+<line x1="135" x2="435" y1="29" y2="29" stroke="#CBD6E0" stroke-width="1"/>
+<line x1="135" x2="435" y1="29" y2="29" stroke="#006A64" stroke-width="2.6"/>
+<circle cx="135" cy="29" r="10" fill="#006A64"/>
+<text x="135" y="32" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.6" text-anchor="middle" fill="#FFFFFF" font-weight="700">1</text>
+<circle cx="185" cy="29" r="10" fill="#006A64"/>
+<text x="185" y="32" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.6" text-anchor="middle" fill="#FFFFFF" font-weight="700">2</text>
+<circle cx="235" cy="29" r="10" fill="#006A64"/>
+<text x="235" y="32" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.6" text-anchor="middle" fill="#FFFFFF" font-weight="700">3</text>
+<circle cx="285" cy="29" r="10" fill="#006A64"/>
+<text x="285" y="32" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.6" text-anchor="middle" fill="#FFFFFF" font-weight="700">4</text>
+<circle cx="335" cy="29" r="10" fill="#006A64"/>
+<text x="335" y="32" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.6" text-anchor="middle" fill="#FFFFFF" font-weight="700">5</text>
+<circle cx="385" cy="29" r="10" fill="#006A64"/>
+<text x="385" y="32" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.6" text-anchor="middle" fill="#FFFFFF" font-weight="700">6</text>
+<circle cx="435" cy="29" r="10" fill="#006A64"/>
+<text x="435" y="32" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.6" text-anchor="middle" fill="#FFFFFF" font-weight="700">7</text>
+<text x="12" y="68" font-family="DejaVu Sans,Arial,sans-serif" font-size="9" text-anchor="start" fill="#162B42" font-weight="700">After one trim</text>
+<text x="12" y="80" font-family="DejaVu Sans,Arial,sans-serif" font-size="8" text-anchor="start" fill="#4C647A" font-weight="400">width w₇</text>
+<line x1="135" x2="435" y1="69" y2="69" stroke="#CBD6E0" stroke-width="1"/>
+<line x1="185" x2="385" y1="69" y2="69" stroke="#006A64" stroke-width="2.6"/>
+<circle cx="135" cy="69" r="4" fill="#CBD6E0"/>
+<circle cx="185" cy="69" r="10" fill="#006A64"/>
+<text x="185" y="72" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.6" text-anchor="middle" fill="#FFFFFF" font-weight="700">2</text>
+<circle cx="235" cy="69" r="10" fill="#006A64"/>
+<text x="235" y="72" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.6" text-anchor="middle" fill="#FFFFFF" font-weight="700">3</text>
+<circle cx="285" cy="69" r="10" fill="#006A64"/>
+<text x="285" y="72" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.6" text-anchor="middle" fill="#FFFFFF" font-weight="700">4</text>
+<circle cx="335" cy="69" r="10" fill="#006A64"/>
+<text x="335" y="72" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.6" text-anchor="middle" fill="#FFFFFF" font-weight="700">5</text>
+<circle cx="385" cy="69" r="10" fill="#006A64"/>
+<text x="385" y="72" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.6" text-anchor="middle" fill="#FFFFFF" font-weight="700">6</text>
+<circle cx="435" cy="69" r="4" fill="#CBD6E0"/>
+<text x="12" y="108" font-family="DejaVu Sans,Arial,sans-serif" font-size="9" text-anchor="start" fill="#162B42" font-weight="700">After two trims</text>
+<text x="12" y="120" font-family="DejaVu Sans,Arial,sans-serif" font-size="8" text-anchor="start" fill="#4C647A" font-weight="400">width w₆</text>
+<line x1="135" x2="435" y1="109" y2="109" stroke="#CBD6E0" stroke-width="1"/>
+<line x1="235" x2="335" y1="109" y2="109" stroke="#B5492D" stroke-width="2.6"/>
+<circle cx="135" cy="109" r="4" fill="#CBD6E0"/>
+<circle cx="185" cy="109" r="4" fill="#CBD6E0"/>
+<circle cx="235" cy="109" r="10" fill="#B5492D"/>
+<text x="235" y="112" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.6" text-anchor="middle" fill="#FFFFFF" font-weight="700">3</text>
+<circle cx="285" cy="109" r="10" fill="#B5492D"/>
+<text x="285" y="112" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.6" text-anchor="middle" fill="#FFFFFF" font-weight="700">4</text>
+<circle cx="335" cy="109" r="10" fill="#B5492D"/>
+<text x="335" y="112" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.6" text-anchor="middle" fill="#FFFFFF" font-weight="700">5</text>
+<circle cx="385" cy="109" r="4" fill="#CBD6E0"/>
+<circle cx="435" cy="109" r="4" fill="#CBD6E0"/>
+<text x="260" y="101" font-family="DejaVu Sans,Arial,sans-serif" font-size="9" text-anchor="middle" fill="#B5492D" font-weight="700">j</text>
+<text x="310" y="101" font-family="DejaVu Sans,Arial,sans-serif" font-size="9" text-anchor="middle" fill="#B5492D" font-weight="700">j</text>
+</svg>
